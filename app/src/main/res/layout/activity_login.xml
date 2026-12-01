@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Logo Roam & Roots -->
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:contentDescription="Logo Roam &amp; Roots"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo" />
+
+
+        <!-- Display 1 (28sp Bold) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:gravity="center"
+            android:text="Đi một vòng,\nthương Sài Gòn."
+            android:textColor="@color/rr_text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Khung thoại Mascot Bé Méo (Baloo 2 - 14.5sp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@color/rr_mint"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@color/rr_tangerine"
+                android:gravity="center"
+                android:text="🐱"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tvMeoBubble"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/baloo_2"
+                android:text="“Đăng nhập liền tay để Bé Méo dẫn bạn đi oanh tạc ẩm thực Chợ Lớn nghen!”"
+                android:textColor="@color/rr_text_primary"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <!-- Card nhập liệu (Surface #FFFFFF) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/rr_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:text="Đăng nhập tài khoản"
+                    android:textColor="@color/rr_text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:hint="Email của bạn"
+                    android:inputType="textEmailAddress"
+                    android:textColor="@color/rr_text_primary"
+                    android:textColorHint="@color/rr_text_secondary"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/edtPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:hint="Mật khẩu"
+                    android:inputType="textPassword"
+                    android:textColor="@color/rr_text_primary"
+                    android:textColorHint="@color/rr_text_secondary"
+                    android:textSize="14sp" />
+
+
+                <TextView
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:id="@+id/tvForgotPassword"
+                    android:layout_gravity="end"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_width="wrap_content"
+                    android:padding="4dp"
+                    android:text="Quên mật khẩu?"
+                    android:textColor="@color/rr_teal"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+
+                <!-- Primary Button (Coral Energy #FF5C4D, 15sp Bold) -->
+                <Button
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="20dp"
+                    android:backgroundTint="@color/rr_coral"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:text="Bắt đầu rong chơi"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Điều hướng phụ (Digital Teal #0E7467 - cách nút trên > 8dp) -->
+        <TextView
+            android:id="@+id/tvGoToRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:padding="8dp"
+            android:text="Chưa có tài khoản? Đăng ký ngay"
+            android:textColor="@color/rr_teal"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

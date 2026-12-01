@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chức năng 7: Hồ sơ -->
+    <string name="profile_default_name">Người dùng</string>
+    <string name="profile_default_title">Nhà thám hiểm Sài Gòn</string>
+    <string name="profile_stat_stamps">Dấu đã đóng</string>
+    <string name="profile_stat_badges">Huy hiệu</string>
+    <string name="profile_stat_trips">Lịch trình</string>
+    <string name="profile_edit">Chỉnh sửa hồ sơ cá nhân</string>
+    <string name="profile_change_password">Đổi mật khẩu</string>
+    <string name="profile_settings">Cài đặt &amp; Đăng xuất</string>
+
+    <string name="edit_pick_photo">Chọn thư viện</string>
+    <string name="edit_take_photo">Chụp ảnh</string>
+    <string name="edit_name">Họ và tên</string>
+    <string name="edit_phone">Số điện thoại</string>
+    <string name="edit_email">Email</string>
+    <string name="edit_city">Thành phố sinh sống</string>
+    <string name="edit_save">Lưu thay đổi</string>
+
+    <string name="password_title">Đổi mật khẩu tài khoản</string>
+    <string name="password_current">Mật khẩu hiện tại</string>
+    <string name="password_new">Mật khẩu mới (tối thiểu 6 ký tự)</string>
+    <string name="password_confirm">Xác nhận mật khẩu mới</string>
+    <string name="password_submit">Cập nhật mật khẩu</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_stamp_alerts">Thông báo khi đóng dấu hộ chiếu</string>
+    <string name="settings_clear_cache">Xóa dữ liệu tạm</string>
+    <string name="settings_logout">Đăng xuất tài khoản</string>
+</resources>

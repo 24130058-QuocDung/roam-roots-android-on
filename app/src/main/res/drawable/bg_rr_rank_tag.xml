@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nhãn rank dạng con dấu: viền Tangerine -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/rr_paper" />
+    <stroke android:width="2dp" android:color="@color/rr_tangerine" />
+    <corners android:radius="8dp" />
+</shape>

@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">roam-roots-android</string>
+
+    <!-- Thành phần dùng chung -->
+    <string name="header_brand">Roam &amp;\nRoots</string>
+    <string name="header_notifications">Thông báo</string>
+    <string name="header_profile">Hồ sơ của bạn</string>
+    <string name="nav_explore">Khám phá</string>
+    <string name="nav_trips">Lịch trình</string>
+    <string name="nav_planner">AI Planner</string>
+    <string name="nav_passport">Hộ chiếu</string>
+    <string name="nav_profile">Hồ sơ</string>
+    <string name="coming_soon_title">Sắp có nghen!</string>
+    <string name="coming_soon_body">Bé Méo đang làm tính năng này, bạn quay lại sau xíu nhé.</string>
+
+    <!-- Planner / Lịch trình -->
+    <string name="itinerary_tag_newest">Mới nhất</string>
+    <string name="itinerary_tag_option">Phương án %d</string>
+    <string name="style_tiet_kiem">Tiết kiệm</string>
+    <string name="style_can_bang">Cân bằng</string>
+    <string name="style_am_thuc">Văn hóa – Ẩm thực</string>
+    <string name="style_nghi_duong">Thư giãn</string>
+    <string name="planner_hero_title_1">Lên lịch trình</string>
+    <string name="planner_hero_title_2">thật chill tại</string>
+    <string name="planner_hero_title_3">TP.HCM cùng Bé Méo!</string>
+    <string name="planner_hero_sub">AI Planner sẽ gợi ý hành trình tối ưu theo sở thích và ngân sách của bạn ✨</string>
+    <string name="planner_form_title">Thông tin chuyến đi</string>
+    <string name="planner_generate">Tạo lịch trình</string>
+    <string name="planner_suggest_tag">Gợi ý từ AI</string>
+    <string name="planner_options_title">Các lựa chọn lịch trình</string>
+    <string name="planner_options_empty">Chưa có lịch trình nào. Điền thông tin rồi bấm "Tạo lịch trình" để Bé Méo gợi ý nghen!</string>
+    <string name="trips_title">Lịch trình của bạn</string>
+    <string name="result_detail_title">Lịch trình chi tiết</string>
+    <string name="result_map_title">Lộ trình và Bản đồ</string>
+    <string name="result_cost_title">Phân bổ chi phí</string>
+    <string name="result_choose">Chọn lịch trình này</string>
+    <string name="result_save_failed">Chưa lưu được lịch trình, bạn thử lại nhé!</string>
+    <string name="result_chosen">Bé Méo đã lưu lịch trình này cho bạn rồi nghen!</string>
+    <string name="result_legend_visits">Vé tham quan</string>
+    <string name="result_legend_transport">Di chuyển</string>
+    <string name="result_legend_food">Ăn uống</string>
+    <string name="result_legend_lodging">Lưu trú</string>
+    <string name="warning_none">Trong ngân sách</string>
+    <string name="warning_too_low">Ngân sách hơi thấp so với chuyến đi</string>
+    <string name="warning_transport_over">Chi phí di chuyển vượt dự kiến</string>
+    <string name="warning_food_over">Chi phí ăn uống ước tính vượt dự kiến</string>
+    <string name="warning_visits_over">Chi phí tham quan vượt dự kiến</string>
+    <string name="slot_morning">Sáng</string>
+    <string name="slot_noon">Trưa</string>
+    <string name="slot_afternoon">Chiều</string>
+    <string name="slot_evening">Tối</string>
+
+    <string name="result_travelers">%1$d Người</string>
+    <string name="result_day_title">Ngày %1$d: %2$s</string>
+    <string name="result_stop_title">%1$s %2$s · %3$s</string>
+    <string name="result_stop_visit">Tham quan khoảng %1$d phút</string>
+    <string name="result_stop_eat">Dùng bữa khoảng %1$d phút</string>
+    <string name="result_stop_fee">Vé %1$s</string>
+    <string name="result_stop_free">Miễn phí</string>
+    <string name="result_leg_walk">Đi bộ %1$s · %2$d phút</string>
+    <string name="result_leg_bike">Đi xe máy %1$s · %2$d phút</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một ngày trong "Lịch trình chi tiết": tiêu đề bấm để mở/thu, bên trong là các điểm theo buổi. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvDayHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rr_chip_mint"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textAppearance="@style/TextAppearance.RR.H2"
+        android:textColor="@color/rr_teal"
+        android:textSize="15sp"
+        tools:text="Ngày 1: Khu trung tâm" />
+
+    <LinearLayout
+        android:id="@+id/containerStops"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</LinearLayout>

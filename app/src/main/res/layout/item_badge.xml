@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:gravity="center_horizontal"
+    android:minWidth="92dp"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/ivBadge"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:background="@drawable/bg_rr_badge_frame"
+        android:contentDescription="@null"
+        android:padding="6dp" />
+
+    <TextView
+        android:id="@+id/tvBadgeName"
+        android:layout_width="92dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.RR.Tag"
+        android:textAllCaps="false"
+        android:textColor="@color/rr_text_primary" />
+</LinearLayout>

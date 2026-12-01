@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 1. Thanh Top Header: Logo + Tên App + Con dấu SÀI GÒN ƠI! -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Icon Pin Đỏ San Hô -->
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_coral"
+                android:gravity="center"
+                android:text="📍"
+                android:textSize="18sp" />
+
+            <!-- Tên thương hiệu & Slogan -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:text="ROAM &amp; ROOTS"
+                    android:textColor="@color/rr_teal"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:text="đi thiệt gần • nhớ thiệt lâu"
+                    android:textColor="@color/rr_coral"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Con dấu SÀI GÒN ƠI! -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_stamp_outline"
+                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp"
+                android:text="🏮 SÀI GÒN ƠI!"
+                android:textAllCaps="true"
+                android:textColor="@color/rr_coral"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 2. Banner Minh Họa & Mascot Bé Méo -->
+        <!-- Nếu bạn có ảnh banner_be_meo.png trong drawable, hãy thay FrameLayout này bằng ImageView -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_banner_card"
+            android:padding="16dp">
+
+            <!-- Bong bóng thoại của Bé Méo (thay cho vòng tròn mặt trời và avatar emoji) -->
+            <TextView
+                android:id="@+id/tvMeoBubble"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_input_rounded"
+                android:fontFamily="@font/baloo_2"
+                android:padding="12dp"
+                android:text="Cho Méo biết tên bạn nha!"
+                android:textColor="@color/rr_text_primary"
+                android:textSize="13.5sp" />
+        </FrameLayout>
+
+        <!-- 3. Tiêu đề Display & Subtitle -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:lineSpacingExtra="2dp"
+            android:text="Đi một vòng, thương Sài\nGòn."
+            android:textColor="@color/rr_text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:text="Bé Méo sẽ ráp chuyến đi vừa túi tiền, vừa đúng gu của bạn."
+            android:textColor="@color/rr_text_secondary"
+            android:textSize="13.5sp" />
+
+        <!-- 4. Nhãn & Ô nhập: Tên bạn -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:text="Tên bạn"
+            android:textColor="@color/rr_teal"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtName"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input_rounded"
+            android:drawableStart="@android:drawable/ic_menu_myplaces"
+            android:drawablePadding="10dp"
+            android:drawableTint="@color/rr_coral"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:hint="Nhập tên của bạn (VD: Phương Te)"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/rr_text_primary"
+            android:textColorHint="@color/rr_text_secondary"
+            android:textSize="14sp" />
+
+        <!-- 5. Hàng 2 cột: Email (hoặc Ngày sinh) & Mật khẩu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <!-- Cột trái: Email (để khớp với chức năng Đăng nhập bằng Email) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:text="Email"
+                    android:textColor="@color/rr_teal"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:hint="ban@gmail.com"
+                    android:inputType="textEmailAddress"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/rr_text_primary"
+                    android:textColorHint="@color/rr_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Cột phải: Mật khẩu -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:text="Mật khẩu"
+                    android:textColor="@color/rr_teal"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:fontFamily="@font/be_vietnam_pro_medium"
+                    android:hint="••••••••"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/rr_text_primary"
+                    android:textColorHint="@color/rr_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:visibility="gone" />
+
+        <!-- 6. Nút bấm chính bo tròn viên thuốc: Bắt đầu rong chơi -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_button_coral"
+            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:text="✨  Bắt đầu rong chơi"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- 7. Liên kết chuyển sang Đăng nhập -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:text="Đã có tài khoản? "
+                android:textColor="@color/rr_text_secondary"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/tvGoToLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:paddingVertical="6dp"
+                android:text="Đăng nhập"
+                android:textColor="@color/rr_coral"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

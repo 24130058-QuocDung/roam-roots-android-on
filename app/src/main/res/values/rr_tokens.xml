@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens Roam & Roots (Neo-Modern Edition) - Light Mode. Bản tối nằm ở values-night/rr_tokens.xml. -->
+<resources>
+    <!-- Màu thương hiệu: giữ nguyên ở hai chế độ -->
+    <color name="rr_coral">#FF5C4D</color>
+    <color name="rr_sunbeam">#FFB800</color>
+    <color name="rr_tangerine">#FF8A3D</color>
+    <color name="rr_glow_cyan">#00E5D4</color>
+
+    <!-- Màu đổi theo chế độ -->
+    <color name="rr_background">#FAF7F2</color>
+    <color name="rr_surface">#FFFFFF</color>
+    <color name="rr_text_primary">#1A2826</color>
+    <color name="rr_text_secondary">#5C6E6A</color>
+    <color name="rr_teal">#0E7467</color>
+    <color name="rr_mint">#E8F6F3</color>
+
+    <!-- Màu dẫn xuất (không có trong bảng gốc, suy ra từ token để dựng chi tiết) -->
+    <color name="rr_on_coral">#FFFFFF</color>
+    <color name="rr_on_teal">#FFFFFF</color>
+    <color name="rr_teal_dark">#0A574D</color>
+    <color name="rr_paper">#FFF8EE</color>
+    <color name="rr_track">#FFE3D3</color>
+    <color name="rr_card_stroke">#F0E6D8</color>
+
+    <!-- Màu dẫn xuất cho thẻ/chip/biểu đồ (suy ra từ token) -->
+    <color name="rr_coral_soft">#FFE4E0</color>
+    <color name="rr_sunbeam_soft">#FFF1CC</color>
+    <color name="rr_teal_light">#9AD8D0</color>
+    <color name="rr_hero_start">#E8F6F3</color>
+    <color name="rr_hero_end">#FFF4E6</color>
+</resources>

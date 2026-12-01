@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_background">
+
+    <TextView
+        android:id="@+id/tv_mascot_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="22dp"
+        android:text="Bé Méo đồng hành"
+        android:textColor="@color/rr_text_primary"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btn_voice"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_voice"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:layout_marginEnd="16dp"
+        android:text="Tắt giọng"
+        android:textAllCaps="false"
+        app:cornerRadius="21dp"
+        app:layout_constraintBottom_toBottomOf="@id/tv_mascot_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_mascot_title" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_mascot_stage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="#FFF4E7"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="2dp"
+        app:layout_constraintBottom_toTopOf="@id/card_speech"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_default="percent"
+        app:layout_constraintHeight_percent="0.49"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_mascot_title"
+        app:strokeColor="#F0DCC6"
+        app:strokeWidth="1dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/tv_mascot_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="14dp"
+                android:text="Chạm vào Méo để tương tác nha!"
+                android:textColor="#8A6650"
+                android:textSize="13sp" />
+
+            <!-- Các sprite đều dùng chung canvas vuông 1000x1000 để các lớp khớp vị trí. -->
+            <FrameLayout
+                android:id="@+id/mascot_patrol_layer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+            <FrameLayout
+                android:id="@+id/mascot_sprite_layer"
+                android:layout_width="230dp"
+                android:layout_height="230dp"
+                android:layout_gravity="center">
+
+                <!-- THU TU BAT BUOC:
+                     duoi -> chan -> than -> tay -> mat/mieng -> dao cu.
+                     chan_meo_15 LUON nam DUOI than_meo_15.
+                     Cac layer dung chung canvas goc, fitCenter, khong crop anh. -->
+                <ImageView
+                    android:id="@+id/img_mascot_tail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/img_mascot_legs"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:elevation="0dp"
+                    android:translationZ="0dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/img_mascot"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Bé Méo"
+                    android:scaleType="fitCenter"
+                    android:elevation="1dp"
+                    android:translationZ="1dp"
+                    android:src="@drawable/meo_mat_truoc_0" />
+
+                <ImageView
+                    android:id="@+id/img_mascot_arm"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/img_mascot_eyes"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/img_mascot_mouth"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/img_mascot_stamp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+            </FrameLayout>
+            </FrameLayout>
+
+            <!-- Chữ BẠP! khi đóng dấu (0.8s) -->
+            <TextView
+                android:id="@+id/tv_mascot_stamp_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="170dp"
+                android:text="BẠP!"
+                android:textColor="#FF5C4D"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Chữ z Z z bay lên khi mèo ngủ -->
+            <TextView
+                android:id="@+id/tv_mascot_zzz"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="90dp"
+                android:layout_marginBottom="120dp"
+                android:text="z Z z"
+                android:textColor="#9B8AE6"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_speech"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="@color/rr_surface"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="1dp"
+        app:layout_constraintBottom_toTopOf="@id/row_mascot_actions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+        <TextView
+            android:id="@+id/tv_mascot_dialogue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="62dp"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:text="Meo meo! Chào bạn, Méo đây nè!"
+            android:textColor="@color/rr_text_primary"
+            android:textSize="15sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <HorizontalScrollView
+        android:id="@+id/row_mascot_actions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="20dp"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_wave"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minWidth="64dp"
+            android:maxLines="1"
+            android:layout_margin="3dp"
+            android:text="Chào"
+            android:textAllCaps="false"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_happy"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minWidth="64dp"
+            android:maxLines="1"
+            android:layout_margin="3dp"
+            android:text="Vui"
+            android:textAllCaps="false"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sleep"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minWidth="64dp"
+            android:maxLines="1"
+            android:layout_margin="3dp"
+            android:text="Ngủ"
+            android:textAllCaps="false"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_box"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minWidth="64dp"
+            android:maxLines="1"
+            android:layout_margin="3dp"
+            android:text="Hộp"
+            android:textAllCaps="false"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_walk"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minWidth="64dp"
+            android:maxLines="1"
+            android:layout_margin="3dp"
+            android:text="Đi"
+            android:textAllCaps="false"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_stamp"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:minWidth="64dp"
+            android:maxLines="1"
+            android:layout_margin="3dp"
+            android:text="Dấu thử"
+            android:textAllCaps="false"
+            app:cornerRadius="18dp" />
+    </LinearLayout>
+    </HorizontalScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

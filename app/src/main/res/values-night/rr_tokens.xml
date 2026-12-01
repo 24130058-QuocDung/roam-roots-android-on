@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark Mode: chỉ đổi nền, bề mặt, chữ, Digital Teal và Mint Bubble; màu thương hiệu giữ nguyên. -->
+<resources>
+    <color name="rr_background">#101918</color>
+    <color name="rr_surface">#1A2826</color>
+    <color name="rr_text_primary">#FAF7F2</color>
+    <color name="rr_text_secondary">#B8C7C3</color>
+    <color name="rr_teal">#19A08F</color>
+    <color name="rr_mint">#173B37</color>
+
+    <color name="rr_teal_dark">#0E7467</color>
+    <color name="rr_paper">#1F3330</color>
+    <color name="rr_track">#33433F</color>
+    <color name="rr_card_stroke">#2C3D3A</color>
+
+    <color name="rr_coral_soft">#4A2A27</color>
+    <color name="rr_sunbeam_soft">#4A3E1A</color>
+    <color name="rr_teal_light">#2F7C72</color>
+    <color name="rr_hero_start">#173B37</color>
+    <color name="rr_hero_end">#2A2A22</color>
+</resources>

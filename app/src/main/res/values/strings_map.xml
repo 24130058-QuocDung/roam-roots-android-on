@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chức năng 1: Bản đồ và khám phá -->
+    <string name="map_directions">Chỉ đường ›</string>
+    <string name="map_explore_zone">Khám phá khu vực</string>
+    <string name="map_clear_filter">Bỏ lọc</string>
+    <string name="map_search_hint">Tìm địa điểm…</string>
+    <string name="map_empty">Không có địa điểm phù hợp.</string>
+    <string name="map_sheet_all">Khám phá địa điểm (%1$d)</string>
+    <string name="map_sheet_zone">%1$s (%2$d)</string>
+    <string name="map_zone_count">%1$d địa điểm</string>
+    <string name="map_you_are_here">Vị trí của bạn</string>
+</resources>

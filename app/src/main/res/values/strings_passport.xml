@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="passport_title">Hộ chiếu số</string>
+    <string name="passport_auto_stamp">Tự động đóng dấu</string>
+    <string name="passport_empty">Chưa có địa điểm nào để đóng dấu.</string>
+    <string name="passport_badges_button">Bộ sưu tập huy hiệu</string>
+    <string name="passport_not_visited">Chưa đến</string>
+    <string name="passport_page_title">%1$s · trang %2$d/%3$d</string>
+    <string name="passport_badge_unlocked">Mở khóa huy hiệu: %1$s</string>
+
+    <string name="passport_status_off">Chưa bật</string>
+    <string name="passport_status_enabled">Đã bật, đang chờ khởi động</string>
+    <string name="passport_status_running">Đang theo dõi vị trí</string>
+    <string name="passport_notification_hint">Bạn chưa cấp quyền thông báo: ứng dụng vẫn đóng dấu nhưng sẽ không báo khi bạn đến nơi.</string>
+
+    <string name="passport_guidance_title">Chưa thể bật tự động đóng dấu</string>
+    <string name="passport_guidance_location">Cần quyền vị trí chính xác để biết bạn đã đến địa điểm. Hãy cấp quyền và chọn “Chính xác”.</string>
+    <string name="passport_guidance_gps">Cần bật GPS (dịch vụ vị trí) để tự đóng dấu.</string>
+    <string name="passport_open_settings">Mở cài đặt</string>
+
+    <string name="passport_channel_tracking">Theo dõi vị trí</string>
+    <string name="passport_channel_stamp">Đóng dấu hộ chiếu</string>
+    <string name="passport_tracking_title">Roam &amp; Roots đang theo dõi vị trí</string>
+    <string name="passport_tracking_text">Tự động đóng dấu khi bạn đến địa điểm.</string>
+    <string name="passport_action_stop">Dừng theo dõi</string>
+    <string name="passport_stamp_notification_title">Bạn đã đến %1$s!</string>
+    <string name="passport_stamp_notification_text">Hộ chiếu của bạn vừa có thêm một con dấu.</string>
+
+    <string name="badge_gallery_title">Huy hiệu</string>
+    <string name="badge_unlocked_at">Mở khóa lúc %1$s</string>
+    <string name="badge_locked">Chưa mở khóa.</string>
+    <string name="home_passport_label">Hộ chiếu</string>
+
+    <!-- Màn Hộ chiếu (giao diện mới) -->
+    <string name="passport_hero_headline">Sài Gòn đang chờ bạn!</string>
+    <string name="passport_hero_sub">Khám phá thành phố, tích dấu và nhận huy hiệu độc quyền nhé!</string>
+    <string name="passport_cover_title">PASSPORT</string>
+    <string name="passport_cover_sub">Roam &amp; Roots</string>
+    <string name="passport_stamps_collected">Số dấu đã thu thập</string>
+    <string name="passport_stamp_progress">%1$d / %2$d</string>
+    <string name="passport_badges_owned">Huy hiệu hiện có</string>
+    <string name="passport_badge_count">%1$d huy hiệu</string>
+    <string name="passport_nearby_title">Địa điểm gần bạn</string>
+    <string name="passport_nearby_can_stamp">Có thể đóng dấu!</string>
+    <string name="passport_nearby_far">Chưa tới nơi, đi tiếp nghen!</string>
+    <string name="passport_nearby_distance_m">~ %1$d m</string>
+    <string name="passport_nearby_distance_km">~ %1$s km</string>
+    <string name="passport_nearby_button_stamp">Đóng dấu ngay</string>
+    <string name="passport_nearby_button_navigate">Dẫn đường</string>
+    <string name="passport_nearby_button_enable">Bật ngay</string>
+    <string name="passport_nearby_hint_enable">Bật tự động đóng dấu để Bé Méo tìm điểm gần bạn nghen!</string>
+    <string name="passport_nearby_hint_locating">Bé Méo đang tìm vị trí của bạn, đợi xíu nghen...</string>
+    <string name="passport_nearby_hint_done">Bạn đã đóng dấu hết rồi, giỏi quá trời!</string>
+    <string name="passport_nearby_confirming">Đứng yên xíu nghen, Bé Méo đang xác nhận vị trí của bạn!</string>
+    <string name="passport_nearby_no_maps">Máy chưa có ứng dụng bản đồ để dẫn đường.</string>
+    <string name="passport_highlights_title">Thành tựu nổi bật</string>
+    <string name="passport_book_title">Sổ dấu của bạn</string>
+    <string name="passport_auto_stamp_desc">Bé Méo tự đóng dấu khi bạn tới nơi</string>
+</resources>

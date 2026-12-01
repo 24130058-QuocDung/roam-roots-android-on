@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.roamroots.app.map.MapFragment"
+        android:label="Khám phá"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/plannerFragment"
+        android:name="com.roamroots.app.planner.presentation.PlannerFragment"
+        android:label="Lên lịch trình"
+        tools:layout="@layout/fragment_planner">
+        <action
+            android:id="@+id/action_planner_to_result"
+            app:destination="@id/resultFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.roamroots.app.planner.presentation.HistoryFragment"
+        android:label="Lịch trình"
+        tools:layout="@layout/fragment_history">
+        <action
+            android:id="@+id/action_history_to_result"
+            app:destination="@id/resultFragment" />
+    </fragment>
+
+    <!-- Chức năng 6, 7: Hồ sơ, đổi mật khẩu, cài đặt -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.roamroots.app.account.ui.ProfileFragment"
+        android:label="Hồ sơ"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profile_to_changePassword"
+            app:destination="@id/changePasswordFragment" />
+        <action
+            android:id="@+id/action_profile_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="com.roamroots.app.account.ui.ChangePasswordFragment"
+        android:label="Đổi mật khẩu"
+        tools:layout="@layout/fragment_change_password" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.roamroots.app.account.ui.SettingsFragment"
+        android:label="Cài đặt"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.roamroots.app.planner.presentation.ResultFragment"
+        android:label="Kết quả lịch trình"
+        tools:layout="@layout/fragment_result" />
+
+    <!-- Chức năng 3: Hộ chiếu số -->
+    <fragment
+        android:id="@+id/passportFragment"
+        android:name="com.roamroots.app.feature.passport.ui.PassportFragment"
+        android:label="Hộ chiếu">
+        <action
+            android:id="@+id/action_passportFragment_to_badgeGalleryFragment"
+            app:destination="@id/badgeGalleryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/badgeGalleryFragment"
+        android:name="com.roamroots.app.feature.passport.ui.BadgeGalleryFragment"
+        android:label="Huy hiệu" />
+
+    <!-- Mở Hộ chiếu từ bất kỳ màn nào -->
+    <action
+        android:id="@+id/action_global_passportFragment"
+        app:destination="@id/passportFragment" />
+
+
+    <!-- Mascot Bé Méo: mở từ nút nổi trên màn hình chính -->
+    <fragment
+        android:id="@+id/mascotFragment"
+        android:name="com.roamroots.app.mascot.presentation.MascotFragment"
+        android:label="Bé Méo"
+        tools:layout="@layout/fragment_mascot" />
+
+</navigation>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thang chữ theo tài liệu: Be Vietnam Pro (chính), Baloo 2 (riêng lời thoại Bé Méo). -->
+<resources>
+    <style name="TextAppearance.RR" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textColor">@color/rr_text_primary</item>
+    </style>
+
+    <!-- Display 1: 28sp / 36sp, Bold -->
+    <style name="TextAppearance.RR.Display1">
+        <item name="android:textSize">28sp</item>
+        <item name="android:lineHeight">36sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+
+    <!-- H1: 22sp / 30sp, Bold -->
+    <style name="TextAppearance.RR.H1">
+        <item name="android:textSize">22sp</item>
+        <item name="android:lineHeight">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+
+    <!-- H2: 17sp / 24sp, SemiBold -->
+    <style name="TextAppearance.RR.H2">
+        <item name="android:textSize">17sp</item>
+        <item name="android:lineHeight">24sp</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+    </style>
+
+    <!-- Data Metric: 16sp / 22sp, Bold -->
+    <style name="TextAppearance.RR.Metric">
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineHeight">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+
+    <!-- Body: 14sp / 21sp, Regular -->
+    <style name="TextAppearance.RR.Body">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">21sp</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+    </style>
+
+    <style name="TextAppearance.RR.Body.Secondary">
+        <item name="android:textColor">@color/rr_text_secondary</item>
+    </style>
+
+    <!-- Mascot Speech: Baloo 2, 14.5sp / 20sp, Medium -->
+    <style name="TextAppearance.RR.Mascot">
+        <item name="android:textSize">14.5sp</item>
+        <item name="android:lineHeight">20sp</item>
+        <item name="android:fontFamily">@font/baloo_2</item>
+        <item name="fontFamily">@font/baloo_2</item>
+    </style>
+
+    <!-- Button Action: 15sp / 20sp, Bold -->
+    <style name="TextAppearance.RR.Button">
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineHeight">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+
+    <!-- Stamp / Tag: 11sp / 14sp, Bold, ALL CAPS (chỉ dùng cho nhãn ngắn) -->
+    <style name="TextAppearance.RR.Tag">
+        <item name="android:textSize">11sp</item>
+        <item name="android:lineHeight">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+
+    <!-- Nút CTA chính: Coral Energy nền, chữ trắng -->
+    <style name="Widget.RR.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/rr_coral</item>
+        <item name="android:textColor">@color/rr_on_coral</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.RR.Button</item>
+    </style>
+
+    <!-- Nhãn thanh điều hướng -->
+    <style name="TextAppearance.RR.NavLabel" parent="TextAppearance.RR">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_medium</item>
+        <item name="fontFamily">@font/be_vietnam_pro_medium</item>
+    </style>
+
+    <!-- Tắt nền "viên thuốc" mặc định của Material 3; thay bằng vạch Coral ở trên (bg_rr_nav_item) -->
+    <style name="Widget.RR.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+</resources>

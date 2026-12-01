@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một điểm dừng trên đường thời gian: chấm + đường nối dọc bên trái, nội dung bên phải. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:layout_width="14dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="2dp">
+
+        <!-- Đường nối xuống điểm kế tiếp -->
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="14dp"
+            android:background="@color/rr_teal_light" />
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="4dp"
+            android:contentDescription="@null"
+            android:src="@drawable/bg_rr_timeline_dot" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@+id/tvStopTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.RR.Body"
+            android:textColor="@color/rr_teal"
+            android:textStyle="bold"
+            tools:text="Sáng 08:00 · Dinh Độc Lập" />
+
+        <TextView
+            android:id="@+id/tvStopDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2dp"
+            android:textAppearance="@style/TextAppearance.RR.Body"
+            android:textSize="13sp"
+            tools:text="Công viên mở hiện đại trải dài bên bờ sông Sài Gòn..." />
+
+        <TextView
+            android:id="@+id/tvStopDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textAppearance="@style/TextAppearance.RR.Body.Secondary"
+            android:textSize="12.5sp"
+            tools:text="Tham quan khoảng 60 phút · Vé 65.000đ" />
+
+        <TextView
+            android:id="@+id/tvStopLeg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_rr_chip_mint"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:textAppearance="@style/TextAppearance.RR.Body"
+            android:textColor="@color/rr_teal"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="Đi xe máy 1,2 km · 6 phút" />
+    </LinearLayout>
+</LinearLayout>
