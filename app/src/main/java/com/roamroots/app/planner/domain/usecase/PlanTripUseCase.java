@@ -130,7 +130,7 @@ public class PlanTripUseCase {
             // Phương án chính: lỗi ở đây là lỗi của cả lượt (ném GenerationException ra ngoài).
             throwIfCancelled();
             DraftPlan mainDraft = generator.generate(request, candidates);
-            String label = mainDraft.getSource() == PlanSource.AI ? mainLabel : "Thuật toán";
+            String label = mainLabel != null ? mainLabel : (mainDraft.getSource() == PlanSource.AI ? "AI Gemini" : "Thuật toán");
             Itinerary main = build(request, mainDraft, label);
             seen.add(signature(main));
             options.add(main);

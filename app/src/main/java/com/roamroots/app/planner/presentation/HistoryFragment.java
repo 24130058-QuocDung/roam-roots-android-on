@@ -40,6 +40,7 @@ public class HistoryFragment extends Fragment {
 
         // 0 = không giới hạn số thẻ; bấm thẻ thì gọi open().
         adapter = new ItineraryCardAdapter(0, this::open);
+        adapter.setOnDeleteListener(this::confirmDelete);
         // Danh sách dọc.
         RecyclerView rv = view.findViewById(R.id.rvHistory);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));

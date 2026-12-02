@@ -107,6 +107,14 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
     // Dữ liệu thẻ gần bạn mới nhất, để nút biết cần làm gì khi bấm.
     private NearbyUiModel currentNearby;
 
+    // Khung hỏi "bạn đang ở đây, muốn đóng dấu không?" (chỉ hiện khi đứng trong bán kính).
+    private View layoutArrivalPrompt;
+    private TextView tvArrivalMessage;
+    private MaterialButton btnArrivalStamp;
+    private MaterialButton btnArrivalLater;
+    // Điểm người dùng đã bấm "Để sau": không hỏi lại cho tới khi họ rời khỏi bán kính.
+    private String dismissedPlaceId;
+
     // Bé Méo ở màn Hộ chiếu (hộp mèo + đố vui nhận dấu).
     private PassportMascotHelper mascotHelper;
 
@@ -145,7 +153,7 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-        // Nạp layout.
+                             // Nạp layout.
                              @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_passport, container, false);
     }
@@ -174,6 +182,10 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
         tvNearbyStatus = view.findViewById(R.id.tvNearbyStatus);
         tvNearbyHint = view.findViewById(R.id.tvNearbyHint);
         btnNearbyAction = view.findViewById(R.id.btnNearbyAction);
+        layoutArrivalPrompt = view.findViewById(R.id.layoutArrivalPrompt);
+        tvArrivalMessage = view.findViewById(R.id.tvArrivalMessage);
+        btnArrivalStamp = view.findViewById(R.id.btnArrivalStamp);
+        btnArrivalLater = view.findViewById(R.id.btnArrivalLater);
 
         mascotHelper = new PassportMascotHelper(this, viewModel);
         mascotHelper.attach(view);
@@ -183,6 +195,11 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
         rvFeaturedBadges.setAdapter(featuredAdapter);
         // Gắn hành động cho nút ở thẻ gần bạn.
         btnNearbyAction.setOnClickListener(v -> onNearbyActionClicked());
+        btnArrivalStamp.setOnClickListener(v -> onArrivalStampClicked());
+        btnArrivalLater.setOnClickListener(v -> {
+            if (currentNearby != null) dismissedPlaceId = currentNearby.getPlaceId();
+            layoutArrivalPrompt.setVisibility(View.GONE);
+        });
 
         // Controller gọi ngược lại Fragment (Host) để chạy animation và báo khi xong.
         revealController = new StampRevealController(this);
@@ -297,7 +314,7 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
         }
         try {
             startActivity(intent);
-        // Máy không có màn cài đặt đó (hiếm): bỏ qua, không crash.
+            // Máy không có màn cài đặt đó (hiếm): bỏ qua, không crash.
         } catch (ActivityNotFoundException ignored) {
             // Máy không có màn cài đặt tương ứng.
         }
@@ -402,6 +419,57 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
                 btnNearbyAction.setText(R.string.passport_nearby_button_enable);
                 break;
         }
+        updateArrivalPrompt(nearby);
+    }
+
+    /**
+     * Hiện khung xác nhận khi người dùng đang đứng trong bán kính của một địa điểm chưa có dấu.
+     * Bấm "Để sau" thì ẩn cho tới khi họ rời bán kính (khi đó cờ dismissedPlaceId được xóa).
+     */
+    private void updateArrivalPrompt(NearbyUiModel nearby) {
+        if (layoutArrivalPrompt == null) return;
+        boolean inRange = nearby.getState() == NearbyUiModel.State.FOUND && nearby.canStamp();
+        if (!inRange) {
+            dismissedPlaceId = null;
+            layoutArrivalPrompt.setVisibility(View.GONE);
+            return;
+        }
+        if (nearby.getPlaceId().equals(dismissedPlaceId)) {
+            layoutArrivalPrompt.setVisibility(View.GONE);
+            return;
+        }
+        tvArrivalMessage.setText(getString(R.string.passport_arrival_message, nearby.getName()));
+        layoutArrivalPrompt.setVisibility(View.VISIBLE);
+    }
+
+    /** Người dùng xác nhận: ViewModel kiểm tra lại vị trí rồi ghi dấu; sổ tự chạy animation đóng dấu. */
+    private void onArrivalStampClicked() {
+        NearbyUiModel nearby = currentNearby;
+        if (nearby == null || nearby.getPlaceId() == null) return;
+        final String name = nearby.getName();
+        btnArrivalStamp.setEnabled(false);
+        viewModel.confirmStamp(nearby.getPlaceId(), outcome -> {
+            if (!isAdded() || getView() == null) return;
+            btnArrivalStamp.setEnabled(true);
+            int message;
+            switch (outcome) {
+                case STAMPED:
+                    Snackbar.make(getView(), getString(R.string.passport_arrival_done, name),
+                            Snackbar.LENGTH_LONG).show();
+                    return;
+                case ALREADY_STAMPED:
+                    message = R.string.passport_arrival_already;
+                    break;
+                case NOT_IN_RANGE:
+                    message = R.string.passport_arrival_out_of_range;
+                    break;
+                case BAD_LOCATION:
+                default:
+                    message = R.string.passport_arrival_bad_location;
+                    break;
+            }
+            Snackbar.make(getView(), message, Snackbar.LENGTH_LONG).show();
+        });
     }
 
     /**
@@ -424,11 +492,8 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
         if (nearby.getState() != NearbyUiModel.State.FOUND) return;
         // Đã trong bán kính: bật theo dõi nếu đang tắt, hoặc nhắc đứng yên chờ xác nhận.
         if (nearby.canStamp()) {
-            if (!trackingController.isEnabled()) {
-                onAutoStampToggled(true);
-            } else if (getView() != null) {
-                Snackbar.make(getView(), R.string.passport_nearby_confirming, Snackbar.LENGTH_LONG).show();
-            }
+            // Đã trong bán kính: dùng cùng luồng xác nhận với khung "Bạn đang ở đây".
+            onArrivalStampClicked();
         } else {
             // Còn xa: dẫn đường tới đó.
             openNavigation(nearby);
@@ -446,12 +511,12 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
         maps.setPackage("com.google.android.apps.maps");
         try {
             startActivity(maps);
-        // Không cài Google Maps: thử mở trang web.
+            // Không cài Google Maps: thử mở trang web.
         } catch (ActivityNotFoundException e) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW,
                         Uri.parse("https://www.google.com/maps/dir/?api=1&destination=" + latLng)));
-            // Cả trình duyệt cũng không có: báo người dùng.
+                // Cả trình duyệt cũng không có: báo người dùng.
             } catch (ActivityNotFoundException ignored) {
                 if (getView() != null) {
                     Snackbar.make(getView(), R.string.passport_nearby_no_maps, Snackbar.LENGTH_LONG).show();
@@ -628,6 +693,11 @@ public class PassportFragment extends Fragment implements PermissionCallback, St
         tvRank = null;
         tvNearbyHint = null;
         currentNearby = null;
+        dismissedPlaceId = null;
+        layoutArrivalPrompt = null;
+        tvArrivalMessage = null;
+        btnArrivalStamp = null;
+        btnArrivalLater = null;
         super.onDestroyView();
     }
 }

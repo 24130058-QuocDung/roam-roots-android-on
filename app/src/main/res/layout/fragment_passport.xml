@@ -83,6 +83,231 @@
             android:textSize="11.5sp"
             android:textStyle="bold" />
 
+        <!-- ===== Khung xác nhận đóng dấu: chỉ hiện khi đang đứng trong bán kính của một địa điểm ===== -->
+        <LinearLayout
+            android:id="@+id/layoutArrivalPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_rr_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_rr_check_circle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/passport_arrival_title"
+                    android:textAppearance="@style/TextAppearance.RR.H2" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvArrivalMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_rr_chip_mint"
+                android:padding="12dp"
+                android:textAppearance="@style/TextAppearance.RR.Mascot"
+                tools:text="Bạn đang ở Nhà thờ Đức Bà. Bạn có muốn đóng dấu không?" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnArrivalLater"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/passport_arrival_later" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnArrivalStamp"
+                    style="@style/Widget.RR.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1.4"
+                    android:text="@string/passport_arrival_stamp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Địa điểm gần bạn ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_rr_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_rr_pin" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/passport_nearby_title"
+                    android:textAppearance="@style/TextAppearance.RR.H2" />
+            </LinearLayout>
+
+            <!-- Có điểm gần -->
+            <LinearLayout
+                android:id="@+id/layoutNearbyFound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/ivNearbyPhoto"
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:background="@drawable/bg_rr_place_card_photo"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_stamp_placeholder" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvNearbyName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textAppearance="@style/TextAppearance.RR.H2"
+                        tools:text="Nhà thờ Đức Bà" />
+
+                    <TextView
+                        android:id="@+id/tvNearbyDistance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="4dp"
+                        android:textAppearance="@style/TextAppearance.RR.Body.Secondary"
+                        app:drawableStartCompat="@drawable/ic_rr_pin"
+                        tools:text="~ 120 m" />
+
+                    <TextView
+                        android:id="@+id/tvNearbyStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_rr_chip_mint"
+                        android:drawablePadding="6dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:textAppearance="@style/TextAppearance.RR.Body"
+                        android:textColor="@color/rr_teal"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_rr_check_circle"
+                        tools:text="Có thể đóng dấu!" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Gợi ý khi chưa có vị trí / đã đóng hết -->
+            <TextView
+                android:id="@+id/tvNearbyHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_rr_chip_mint"
+                android:padding="12dp"
+                android:textAppearance="@style/TextAppearance.RR.Mascot"
+                tools:text="Bật tự động đóng dấu để Bé Méo tìm điểm gần bạn nghen!" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNearbyAction"
+                style="@style/Widget.RR.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                tools:text="Đóng dấu ngay" />
+        </LinearLayout>
+
+        <!-- ===== Tự động đóng dấu ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_rr_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/passport_auto_stamp"
+                    android:textAppearance="@style/TextAppearance.RR.H2" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/passport_auto_stamp_desc"
+                    android:textAppearance="@style/TextAppearance.RR.Body.Secondary" />
+
+                <TextView
+                    android:id="@+id/tvTrackingStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.RR.Body"
+                    android:textColor="@color/rr_teal"
+                    android:textStyle="bold"
+                    tools:text="Đang theo dõi vị trí" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchAutoStamp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
         <!-- ===== Thẻ hộ chiếu ===== -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -247,164 +472,6 @@
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- ===== Địa điểm gần bạn ===== -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_rr_card"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_rr_pin" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/passport_nearby_title"
-                    android:textAppearance="@style/TextAppearance.RR.H2" />
-            </LinearLayout>
-
-            <!-- Có điểm gần -->
-            <LinearLayout
-                android:id="@+id/layoutNearbyFound"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <ImageView
-                    android:id="@+id/ivNearbyPhoto"
-                    android:layout_width="104dp"
-                    android:layout_height="104dp"
-                    android:background="@drawable/bg_rr_place_card_photo"
-                    android:contentDescription="@null"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_stamp_placeholder" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvNearbyName"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="2"
-                        android:textAppearance="@style/TextAppearance.RR.H2"
-                        tools:text="Nhà thờ Đức Bà" />
-
-                    <TextView
-                        android:id="@+id/tvNearbyDistance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="4dp"
-                        android:textAppearance="@style/TextAppearance.RR.Body.Secondary"
-                        app:drawableStartCompat="@drawable/ic_rr_pin"
-                        tools:text="~ 120 m" />
-
-                    <TextView
-                        android:id="@+id/tvNearbyStatus"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_rr_chip_mint"
-                        android:drawablePadding="6dp"
-                        android:paddingStart="10dp"
-                        android:paddingTop="6dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="6dp"
-                        android:textAppearance="@style/TextAppearance.RR.Body"
-                        android:textColor="@color/rr_teal"
-                        android:textStyle="bold"
-                        app:drawableStartCompat="@drawable/ic_rr_check_circle"
-                        tools:text="Có thể đóng dấu!" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Gợi ý khi chưa có vị trí / đã đóng hết -->
-            <TextView
-                android:id="@+id/tvNearbyHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_rr_chip_mint"
-                android:padding="12dp"
-                android:textAppearance="@style/TextAppearance.RR.Mascot"
-                tools:text="Bật tự động đóng dấu để Bé Méo tìm điểm gần bạn nghen!" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnNearbyAction"
-                style="@style/Widget.RR.Button.Primary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                tools:text="Đóng dấu ngay" />
-        </LinearLayout>
-
-        <!-- ===== Tự động đóng dấu ===== -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_rr_card"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/passport_auto_stamp"
-                    android:textAppearance="@style/TextAppearance.RR.H2" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/passport_auto_stamp_desc"
-                    android:textAppearance="@style/TextAppearance.RR.Body.Secondary" />
-
-                <TextView
-                    android:id="@+id/tvTrackingStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textAppearance="@style/TextAppearance.RR.Body"
-                    android:textColor="@color/rr_teal"
-                    android:textStyle="bold"
-                    tools:text="Đang theo dõi vị trí" />
-            </LinearLayout>
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/switchAutoStamp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <!-- ===== Thành tựu nổi bật ===== -->

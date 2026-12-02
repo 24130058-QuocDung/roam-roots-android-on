@@ -136,7 +136,11 @@ public class PassportRepositoryImpl implements PassportRepository {
             }
 
             // Thống kê số dấu theo khu và theo nhóm của tài khoản (đã gồm dấu vừa chèn).
-            StampStats stats = PassportMapper.toStats(stampDao.statsForBadges(userId), stampDao.queryTotalStampable());
+            // Thống kê số dấu theo khu, theo nhóm và danh sách địa điểm đã đóng của tài khoản (đã gồm dấu vừa chèn).
+            StampStats stats = PassportMapper.toStats(
+                    stampDao.statsForBadges(userId),
+                    stampDao.queryTotalStampable(),
+                    new java.util.HashSet<>(stampDao.stampedPlaceIds(userId)));
             // Huy hiệu mới đủ điều kiện, loại những huy hiệu đã mở.
             List<String> newKeys = badgePolicy.evaluate(stats, badgeDao.unlockedKeys(userId));
             // Chỉ ghi khi có huy hiệu mới.

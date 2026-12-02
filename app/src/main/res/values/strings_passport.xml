@@ -56,4 +56,12 @@
     <string name="passport_highlights_title">Thành tựu nổi bật</string>
     <string name="passport_book_title">Sổ dấu của bạn</string>
     <string name="passport_auto_stamp_desc">Bé Méo tự đóng dấu khi bạn tới nơi</string>
+    <string name="passport_arrival_title">Bé Méo thấy bạn tới nơi rồi nè!</string>
+    <string name="passport_arrival_message">Bạn đang ở %1$s. Bạn có muốn đóng dấu không?</string>
+    <string name="passport_arrival_stamp">Đóng dấu</string>
+    <string name="passport_arrival_later">Để sau</string>
+    <string name="passport_arrival_done">Đã đóng dấu %1$s vào sổ!</string>
+    <string name="passport_arrival_already">Địa điểm này đã có dấu rồi nghen.</string>
+    <string name="passport_arrival_bad_location">Tín hiệu GPS chưa ổn, đứng yên xíu rồi thử lại nghen!</string>
+    <string name="passport_arrival_out_of_range">Bạn chưa ở trong phạm vi đóng dấu của địa điểm này.</string>
 </resources>

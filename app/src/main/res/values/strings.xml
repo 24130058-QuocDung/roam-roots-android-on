@@ -14,6 +14,7 @@
     <string name="coming_soon_body">Bé Méo đang làm tính năng này, bạn quay lại sau xíu nhé.</string>
 
     <!-- Planner / Lịch trình -->
+    <string name="itinerary_delete">Xóa lịch trình</string>
     <string name="itinerary_tag_newest">Mới nhất</string>
     <string name="itinerary_tag_option">Phương án %d</string>
     <string name="style_tiet_kiem">Tiết kiệm</string>

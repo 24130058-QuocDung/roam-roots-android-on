@@ -68,6 +68,12 @@ public final class PassportMapper {
     // Mỗi dòng đầu vào là (khu, nhóm, số dấu). Cộng dồn thành: tổng số dấu, số dấu theo khu, số dấu
     // theo nhóm.
     public static StampStats toStats(List<StampStatRow> rows, int totalStampable) {
+        return toStats(rows, totalStampable, java.util.Collections.<String>emptySet());
+    }
+
+    /** Như trên, kèm mã các địa điểm đã có dấu. */
+    public static StampStats toStats(List<StampStatRow> rows, int totalStampable,
+                                     java.util.Set<String> stampedPlaceIds) {
         // Tổng số con dấu.
         int total = 0;
         // Số dấu theo từng khu.
@@ -85,6 +91,6 @@ public final class PassportMapper {
             byCategory.put(r.category, (c == null ? 0 : c) + r.cnt);
         }
         // totalStampable là tổng điểm có thể đóng dấu, dùng cho huy hiệu "đóng đủ mọi dấu".
-        return new StampStats(total, byZone, byCategory, totalStampable);
+        return new StampStats(total, byZone, byCategory, totalStampable, stampedPlaceIds);
     }
 }

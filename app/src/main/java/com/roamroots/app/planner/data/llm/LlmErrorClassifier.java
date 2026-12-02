@@ -31,10 +31,11 @@ public final class LlmErrorClassifier {
             }
             // Gộp tên lớp và thông điệp (chữ thường) để tìm từ khóa, bền khi SDK đổi tên lớp lỗi.
             String text = name(t) + " " + String.valueOf(t.getMessage()).toLowerCase(Locale.ROOT);
-            // Mã 429, hết hạn mức, quá tải 503...: máy chủ AI đang giới hạn tốc độ.
+            // Mã 429, hết hạn mức, quá tải 503, không hỗ trợ free tier...: máy chủ AI đang giới hạn hoặc yêu cầu nâng cấp.
             if (text.contains("429") || text.contains("quota") || text.contains("rate")
                     || text.contains("resource_exhausted") || text.contains("503")
-                    || text.contains("overloaded") || text.contains("unavailable")) {
+                    || text.contains("overloaded") || text.contains("unavailable")
+                    || text.contains("free tier") || text.contains("billing")) {
                 return PlanError.RATE_LIMITED;
             }
             // Lỗi vào/ra hoặc không tìm thấy máy chủ: coi là mất mạng.

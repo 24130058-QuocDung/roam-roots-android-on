@@ -15,11 +15,11 @@
 
     <ImageView
         android:id="@+id/ivCover"
-        android:layout_width="96dp"
-        android:layout_height="96dp"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
         android:background="@drawable/bg_rr_place_card_photo"
         android:contentDescription="@null"
-        android:padding="28dp"
+        android:padding="24dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_rr_pin" />
 
@@ -54,17 +54,19 @@
             android:textAppearance="@style/TextAppearance.RR.H2"
             tools:text="Hành trình Lịch sử Văn hóa Sài Gòn" />
 
-        <LinearLayout
+        <!-- Các chỉ số tự xuống dòng khi hết chỗ (Flow), nên "ngân sách" không còn bị đẩy ra ngoài thẻ. -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="6dp">
 
             <TextView
                 android:id="@+id/tvDays"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:drawablePadding="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.RR.Body"
                 android:textColor="@color/rr_teal"
                 android:textSize="12sp"
@@ -76,8 +78,9 @@
                 android:id="@+id/tvTravelers"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
                 android:drawablePadding="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.RR.Body"
                 android:textColor="@color/rr_teal"
                 android:textSize="12sp"
@@ -89,16 +92,39 @@
                 android:id="@+id/tvBudget"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
                 android:drawablePadding="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.RR.Body"
                 android:textColor="@color/rr_teal"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 app:drawableStartCompat="@drawable/ic_rr_wallet"
                 tools:text="2.0Mđ" />
-        </LinearLayout>
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="tvDays,tvTravelers,tvBudget"
+                app:flow_horizontalBias="0"
+                app:flow_horizontalGap="10dp"
+                app:flow_horizontalStyle="packed"
+                app:flow_verticalGap="4dp"
+                app:flow_wrapMode="chain"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnDelete"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/itinerary_delete"
+        android:src="@drawable/ic_rr_delete"
+        android:visibility="gone" />
 
     <ImageView
         android:layout_width="24dp"

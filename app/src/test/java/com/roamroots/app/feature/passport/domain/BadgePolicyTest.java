@@ -78,4 +78,16 @@ public class BadgePolicyTest {
         List<String> emptyWorld = policy.evaluate(stats(0, 0, new String[0], new int[0], new String[0], new int[0]), NONE);
         assertFalse(emptyWorld.contains("all-stamps"));
     }
+    @Test public void stampingNongLamUnlocksItsPlaceBadgeOnly() {
+        java.util.Set<String> placeIds = new java.util.HashSet<>(Arrays.asList("dai-hoc-nong-lam-tphcm"));
+        StampStats withNongLam = new StampStats(1, Collections.singletonMap("thu-duc", 1),
+                Collections.singletonMap("checkin", 1), 9, placeIds);
+        assertEquals(Arrays.asList("dai-hoc-nong-lam"),
+                policy.evaluate(withNongLam, Arrays.asList("first-stamp")));
+
+        StampStats other = new StampStats(1, Collections.singletonMap("trung-tam", 1),
+                Collections.singletonMap("heritage", 1), 9,
+                new java.util.HashSet<>(Arrays.asList("cho-ben-thanh")));
+        assertFalse(policy.evaluate(other, NONE).contains("dai-hoc-nong-lam"));
+    }
 }

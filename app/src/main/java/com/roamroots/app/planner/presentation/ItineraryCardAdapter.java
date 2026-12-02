@@ -25,7 +25,16 @@ public class ItineraryCardAdapter extends RecyclerView.Adapter<ItineraryCardAdap
     public interface OnClick {
         void onItineraryClicked(ItinerarySummary item);
     }
+    public interface OnDelete {
+        void onItineraryDelete(ItinerarySummary item);
+    }
 
+    private OnDelete deleteListener;
+
+    public void setOnDeleteListener(OnDelete deleteListener) {
+        this.deleteListener = deleteListener;
+        notifyDataSetChanged();
+    }
     // Các thẻ đang hiển thị (đã cắt theo maxItems).
     private final List<ItinerarySummary> items = new ArrayList<>();
     // Nơi nhận sự kiện bấm.
@@ -106,6 +115,19 @@ public class ItineraryCardAdapter extends RecyclerView.Adapter<ItineraryCardAdap
         h.tag.setCompoundDrawablePadding(newest ? 4 : 0);
         // Bấm thẻ: báo nơi dùng (mở màn kết quả).
         h.itemView.setOnClickListener(v -> listener.onItineraryClicked(s));
+        boolean canDelete = savedList && deleteListener != null;
+        h.delete.setVisibility(canDelete ? View.VISIBLE : View.GONE);
+        if (canDelete) {
+            h.delete.setOnClickListener(v -> deleteListener.onItineraryDelete(s));
+            h.itemView.setOnLongClickListener(v -> {
+                deleteListener.onItineraryDelete(s);
+                return true;
+            });
+        } else {
+            h.delete.setOnClickListener(null);
+            h.itemView.setOnLongClickListener(null);
+            h.itemView.setLongClickable(false);
+        }
     }
 
     /** Đổi phong cách chuyến đi thành chuỗi tài nguyên; giá trị lạ rơi về "Cân bằng". */
@@ -129,7 +151,7 @@ public class ItineraryCardAdapter extends RecyclerView.Adapter<ItineraryCardAdap
     static class Holder extends RecyclerView.ViewHolder {
         // Nhãn, tên chuyến, số ngày, số người, ngân sách.
         final TextView tag, title, days, travelers, budget;
-
+        final View delete;
         Holder(View v) {
             super(v);
             tag = v.findViewById(R.id.tvTag);
@@ -137,6 +159,7 @@ public class ItineraryCardAdapter extends RecyclerView.Adapter<ItineraryCardAdap
             days = v.findViewById(R.id.tvDays);
             travelers = v.findViewById(R.id.tvTravelers);
             budget = v.findViewById(R.id.tvBudget);
+            delete = v.findViewById(R.id.btnDelete);
         }
     }
 }

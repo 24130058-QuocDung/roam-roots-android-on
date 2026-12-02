@@ -52,6 +52,8 @@ public class BadgePolicy {
                 return stats.countInZone(def.getFilterValue()) >= def.getThreshold();
             case CATEGORY_COUNT:
                 return stats.countInCategory(def.getFilterValue()) >= def.getThreshold();
+            case PLACE_STAMPED:
+                return stats.hasStampedPlace(def.getFilterValue());
             case ALL_STAMPS:
                 return stats.getTotalStampable() > 0 && stats.getTotal() >= stats.getTotalStampable();
             default:

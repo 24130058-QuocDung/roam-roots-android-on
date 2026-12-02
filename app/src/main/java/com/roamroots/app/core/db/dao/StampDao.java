@@ -60,4 +60,6 @@ public interface StampDao {
     /** Xóa con dấu của MỘT tài khoản (huy hiệu đi kèm bị xóa theo khóa ngoại CASCADE). */
     @Query("DELETE FROM stamps WHERE userId = :userId")
     void deleteAll(int userId);
+    @Query("SELECT placeId FROM stamps WHERE userId = :userId")
+    List<String> stampedPlaceIds(int userId);
 }

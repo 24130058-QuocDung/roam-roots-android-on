@@ -9,9 +9,12 @@ import com.roamroots.app.core.location.LocationRepository;
 import com.roamroots.app.core.model.LocationSample;
 import com.roamroots.app.core.model.PassportPlace;
 import com.roamroots.app.feature.passport.domain.BadgeCatalog;
+import com.roamroots.app.feature.passport.domain.CheckInPolicy;
 import com.roamroots.app.feature.passport.domain.PassportRepository;
 import com.roamroots.app.feature.passport.domain.model.Badge;
 import com.roamroots.app.feature.passport.domain.model.PassportEntry;
+import com.roamroots.app.feature.passport.domain.model.StampResult;
+import com.roamroots.app.feature.passport.domain.model.StampStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +39,8 @@ public class PassportViewModel extends ViewModel {
     private final BadgeCatalog badgeCatalog;
     // Nguồn vị trí thiết bị (chỉ chạy GPS khi có người quan sát).
     private final LocationRepository locationRepository;
+    // Luật kiểm tra mẫu vị trí và bán kính; dùng lại khi người dùng tự xác nhận đóng dấu.
+    private final CheckInPolicy checkInPolicy;
     // Trạng thái sổ con dấu.
     private final MediatorLiveData<PassportUiState> uiState = new MediatorLiveData<>();
     // Dữ liệu tóm tắt ở đầu màn hình.
@@ -60,8 +65,9 @@ public class PassportViewModel extends ViewModel {
     // Hilt truyền các phụ thuộc.
     @Inject
     public PassportViewModel(PassportRepository repository, AppExecutors executors, BadgeCatalog badgeCatalog,
-                             LocationRepository locationRepository) {
+                             LocationRepository locationRepository, CheckInPolicy checkInPolicy) {
         this.repository = repository;
+        this.checkInPolicy = checkInPolicy;
         this.locationRepository = locationRepository;
         this.executors = executors;
         this.badgeCatalog = badgeCatalog;
@@ -155,6 +161,52 @@ public class PassportViewModel extends ViewModel {
         final List<String> ids = new ArrayList<>(stampIds);
         // Ghi isRevealed = 1 ở luồng nền.
         executors.io().execute(() -> repository.markRevealed(ids));
+    }
+
+    // ---- Xác nhận đóng dấu khi đang đứng trong bán kính ----
+
+    /** Kết quả khi người dùng bấm "Đóng dấu" ở khung xác nhận. */
+    public enum ConfirmOutcome { STAMPED, ALREADY_STAMPED, NOT_IN_RANGE, BAD_LOCATION }
+
+    /**
+     * Đóng dấu theo xác nhận của người dùng. Vẫn kiểm tra lại mẫu vị trí mới nhất bằng CheckInPolicy
+     * (không giả lập, đủ chính xác, còn mới, trong bán kính) rồi ghi bằng vị trí thật, không tin vào
+     * trạng thái cũ của giao diện. Ghi ở luồng nền, báo kết quả về luồng chính.
+     */
+    public void confirmStamp(String placeId, java.util.function.Consumer<ConfirmOutcome> onResult) {
+        // Chụp dữ liệu ở luồng chính trước khi sang luồng nền.
+        final LocationSample sample = lastSample;
+        final PassportPlace place = findPending(placeId);
+        if (sample == null || place == null || !checkInPolicy.isSampleValid(sample)) {
+            if (place == null && sample != null) {
+                // Điểm không còn chờ: coi như đã có dấu (Service vừa đóng).
+                onResult.accept(ConfirmOutcome.ALREADY_STAMPED);
+            } else {
+                onResult.accept(ConfirmOutcome.BAD_LOCATION);
+            }
+            return;
+        }
+        if (!checkInPolicy.isWithinRadius(checkInPolicy.distanceMeters(sample, place))) {
+            onResult.accept(ConfirmOutcome.NOT_IN_RANGE);
+            return;
+        }
+        executors.io().execute(() -> {
+            StampResult result = repository.saveStamp(place.getId(), sample.getLatitude(),
+                    sample.getLongitude(), sample.getAccuracy());
+            ConfirmOutcome outcome = result.getStatus() == StampStatus.STAMPED
+                    ? ConfirmOutcome.STAMPED : ConfirmOutcome.ALREADY_STAMPED;
+            executors.postToMain(() -> onResult.accept(outcome));
+        });
+    }
+
+    /** Tìm điểm còn chờ theo mã; null nếu không còn (đã đóng dấu hoặc chưa có dữ liệu). */
+    @androidx.annotation.Nullable
+    private PassportPlace findPending(String placeId) {
+        if (pendingPlaces == null || placeId == null) return null;
+        for (PassportPlace p : pendingPlaces) {
+            if (placeId.equals(p.getId())) return p;
+        }
+        return null;
     }
 
     // ---- Bé Méo: đố vui nhận dấu ----

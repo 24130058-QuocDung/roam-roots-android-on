@@ -81,7 +81,7 @@ public class ResultFragment extends Fragment {
             if (saved) {
                 // Đã lưu thật: báo rồi chuyển sang tab Lịch trình để thấy chuyến vừa chọn.
                 Snackbar.make(binding.getRoot(), R.string.result_chosen, Snackbar.LENGTH_SHORT).show();
-                Navigation.findNavController(binding.getRoot()).navigate(R.id.historyFragment);
+                Navigation.findNavController(binding.getRoot()).navigate(R.id.action_result_to_history);
             } else {
                 Toast.makeText(requireContext(), R.string.result_save_failed, Toast.LENGTH_SHORT).show();
             }

@@ -72,6 +72,7 @@ public final class PassportPlace {
     public String getZoneId() { return zoneId; }
     public String getCategory() { return category; }
     public Set<String> getTags() { return tags; }
+    public boolean hasTag(String tag) { return tags != null && tags.contains(tag); }
     public double getLatitude() { return latitude; }
     public double getLongitude() { return longitude; }
     public float getRating() { return rating; }

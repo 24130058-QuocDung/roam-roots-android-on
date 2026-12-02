@@ -41,6 +41,9 @@ public class BadgeCatalog {
         list.add(new BadgeDef("all-stamps", "Hoàn tất hộ chiếu",
                 "Đóng dấu mọi địa điểm trong hộ chiếu.", "badge_all_stamps",
                 ConditionType.ALL_STAMPS, 0, null));
+        list.add(new BadgeDef("dai-hoc-nong-lam", "Sinh viên Nông Lâm",
+                "Đóng dấu tại Trường Đại học Nông Lâm TP.HCM.", "badge_nong_lam",
+                ConditionType.PLACE_STAMPED, 0, "dai-hoc-nong-lam-tphcm"));
         // Khóa danh sách lại, bên ngoài chỉ đọc.
         this.all = Collections.unmodifiableList(list);
     }

@@ -69,7 +69,7 @@ public class PlannerModule {
     /** Tên model Gemini. Đặt một chỗ để đổi nhanh khi model cũ ngừng hỗ trợ: PHẢI kiểm tra lại. */
     // Tên model AI dùng cho Planner.
     // Thử theo thứ tự: model đầu không dùng được thì chuyển sang model sau.
-    static final String[] GEMINI_MODELS = {"gemini-3.5-flash", "gemini-2.5-flash"};
+    static final String[] GEMINI_MODELS = {"gemini-2.0-flash", "gemini-1.5-flash"};
     // Chờ AI tối đa 40 giây; quá thì tính là TIMEOUT và chuyển sang thuật toán dự phòng.
     static final long GEMINI_TIMEOUT_MS = 40_000L;
     // Tên thành phố dùng làm tiêu đề lịch trình.

@@ -61,7 +61,13 @@
         android:id="@+id/resultFragment"
         android:name="com.roamroots.app.planner.presentation.ResultFragment"
         android:label="Kết quả lịch trình"
-        tools:layout="@layout/fragment_result" />
+        tools:layout="@layout/fragment_result">
+        <action
+            android:id="@+id/action_result_to_history"
+            app:destination="@id/historyFragment"
+            app:popUpTo="@id/plannerFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <!-- Chức năng 3: Hộ chiếu số -->
     <fragment

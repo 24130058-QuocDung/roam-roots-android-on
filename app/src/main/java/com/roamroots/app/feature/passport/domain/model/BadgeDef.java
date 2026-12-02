@@ -6,7 +6,7 @@ package com.roamroots.app.feature.passport.domain.model;
 public final class BadgeDef {
     // Loại điều kiện: TOTAL_COUNT (tổng số dấu), ZONE_COUNT (số dấu trong một khu), CATEGORY_COUNT (số
     // dấu một nhóm), ALL_STAMPS (đóng đủ mọi dấu).
-    public enum ConditionType { TOTAL_COUNT, ZONE_COUNT, CATEGORY_COUNT, ALL_STAMPS }
+    public enum ConditionType { TOTAL_COUNT, ZONE_COUNT, CATEGORY_COUNT, PLACE_STAMPED, ALL_STAMPS }
 
     // Khóa duy nhất, lưu vào bảng badges.
     private final String key;
@@ -41,5 +41,6 @@ public final class BadgeDef {
     public ConditionType getConditionType() { return conditionType; }
     public int getThreshold() { return threshold; }
     /** zoneId (ZONE_COUNT) hoặc category (CATEGORY_COUNT); null với các loại khác. */
+    /** zoneId (ZONE_COUNT), category (CATEGORY_COUNT) hoặc placeId (PLACE_STAMPED); null với các loại khác. */
     public String getFilterValue() { return filterValue; }
 }
